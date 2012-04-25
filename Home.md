@@ -1,1 +1,0 @@
-Welcome to the PresentationModel-using-YUI3 wiki!
