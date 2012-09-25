@@ -3,7 +3,7 @@
 # **High Level Architecture**
 The user interface architecture complies with a Model-View-Controller triad architecture. The Controller is responsible for decoupling View from the Model and vice versa. View is responsible for displaying and enabling interactive user interface(s) for a specific workflow (i.e. one View per workflow). Model is responsible for providing View (workflow) agnostic data and operations on the domain entities. For enterprise applications, CRUD workflows are considered as primary use cases. 
 
-![High Level Architecture](https://github.com/thussain/PresentationModel-using-YUI3/raw/docs/images/HighLevelArchitecture.png)
+![High Level Architecture](http://github.com/thussain/PresentationModel-using-YUI3/raw/docs/images/HighLevelArchitecture.png)
 
 ## **Roles & Responsibilities**
 * **Controller**
