@@ -60,4 +60,55 @@ So in order to boost and maintain development productivity we must simplify:
 
 The above three are the *guiding principles* for the “View” architecture defined below.
 
+# Architectural Patterns for Interactive User Interface
+* **Model-View-Controller (MVC)**
+*    Logic is stored in the Controller
+*    State is managed by the View
+*    Synchronization is managed by the Controller
+*        For every user interaction, the Controller receives the call. Developer does not have to write code to make this happen; it is configured rather than coded.
+*        View pushes the values/data to the Controller; Controller does not access the View to receive data. This includes View’s State.
+*        Controller manages the application workflow: even if the same View is next View in workflow, Controller shows the same View to the user.
+* **Model-View-Presenter (MVP)**
+*    State is managed by the View
+*    Logic and Synchronization in Presenter
+*        View does not know its Presenter
+*        View is dumb of any user interaction; it is responsible for defining the layout, widgets and knows how to interact with widgets
+*        All user interaction events are defined in the View and propagated to Presenter using events
+*        Presenter reads State from View and executes logic which may result in data synchronization or invoking methods on the View or both
+*        One Presenter per View
+*        Presenter has no knowledge of concrete widgets in use by the View (such as Select List vs. Radio buttons)
+* **Presentation Model**
+*    State and Logic in Presenter
+*    Synchronization in View
+*        Presenter referred as “Presentation Model”
+*        View knows the Presenter; Presenter is unaware of the View
+*        View observes the Model and performs synchronization accordingly (Persistence Layer and Widgets)
+*        View receives all user interactions but propagates them to Presentation Model
+*        Presentation Model does not have workflow logic; it returns control back to the View
+
+There are different flavors of MVC, MVP and PM such as Passive View (MVP), Supervising Controller (MVP), PresentationModel (PM), ViewModel (MVVM) or *“cook your own”*. However two things are worth noticing:
+* Their goal is reduce complexity by separating the big three
+* All styles have Model and View
+* Controller is replaced by Presenter; Community has stopped its efforts on dragging Controller. 
+
+In old systems, Controller was responsible for handling user interactions because reading input from devices was part of the complexity (such as interrupts for keyboard, mouse etc). For old web based applications, same pattern was used as handling user interactions was more than just difficult. This is however no longer an issue and user interactions should be handled on the client-side.
+ 
+**Presenter is *not* Controller** – so is "Presenter another name for a Controller that executes on client-side”? Not really! Presenter does not contain information on different steps in a specific workflow where as a Controller also contains them.
+
+## The “Hybrid” MVC
+Of course we can (and we do) always have Controller drive workflows, manage some (or most?) of user interactions and leave the remaining user interactions to the View. However instead of solving the big three, this approach further complicates them: View still has all State management while synchronization and logic is sprinkled all over Controller and View. One possible answered could be that we divide user interactions and synchronization into two categories and allocate each to Controller and View. Such division is most likely based on User Experiences hence will differ from application to application if they differ in experiences. Even if they are same in experiences, this prohibits upgrades to user experiences. 
+Seems like we have *another good principle* to add our list: _**“UI Architecture should be agnostic of User Experiences”**_ or _**“UI Architecture should promote easy upgrades to new experiences”**_
+
+# “View” Component Architecture 
+The “View” component of our High Level Architecture must meet the following requirements:
+* Separate View State, Presentation Logic and Model Synchronization (the big three) from each other so that 
+*        Their code can be managed separately
+*        They can be mocked and unit tested easily 
+* Isolate layout and widget interaction from the big three so that
+*        Unit testing State, Logic and Synchronization does not require simulating Widgets and its events
+*        Widget upgrades should not require modifications to the big threes
+* Promotes upgrades to User Experiences without affecting the Architecture
+
+Our View Architecture is a collage of Presentation Model and Controller in MVC. **(after all this debate, surprisingly it is still useful!)** We reveal the architecture in couple of steps.
+
 
