@@ -2,8 +2,8 @@
 The wiki outlines a typical high level application architecture and attempts to motivate UI architects to think beyond MVC pattern and solve emerging development complexities in large codebases. The repository provides a reference implementation of a modern architectural pattern, PresentationModel, to address the discussed issues.
 
 # References
-* [Presentation Model (Martin Fowler)](http://martinfowler.com/eaaDev/PresentationModel.html)
-* [UI Architectures (Martin Fowler)](http://martinfowler.com/eaaDev/uiArchs.html)
+* [UI Architectures](http://martinfowler.com/eaaDev/uiArchs.html)
+* [Presentation Model](http://martinfowler.com/eaaDev/PresentationModel.html)
 * [Large scale application development and MVP](https://developers.google.com/web-toolkit/articles/mvp-architecture)
 * [Architectural Structures and Views](http://moustafarefaat.com/moustafapws/softarcreview.aspx)
 
@@ -213,5 +213,4 @@ Model component will have significantly fewer lines of code compared to View. De
 Download and deploy the reference app. The stack uses [YUI3's App Framework](http://yuilibrary.com/yui/docs/app/) and [Node.js](http://nodejs.org/) to provide sample implementation of proposed architecture. NOTE: all data is static (no db!) and this is purely for demonstration purposes. Following are the client-side components and their interactions:
 
 ![Reference App Diagram](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/YUI3PM.png)
-
 
