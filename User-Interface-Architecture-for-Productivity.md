@@ -40,3 +40,9 @@ Above explains *how I have used MVC*. Have you used it *exactly* the same way? S
 **[MVC from Wikipedia](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)**
 
 ![MVC from Wikipedia](http://upload.wikimedia.org/wikipedia/commons/f/fd/MVC-Process.png)
+
+
+# Development Complexities of Interactive User Interface
+There are three big issues for building and maintaining “interactive” user interface development:
+
+![UI Complexities](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/UIComplexities.png)
