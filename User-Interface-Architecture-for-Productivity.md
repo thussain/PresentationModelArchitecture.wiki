@@ -1,5 +1,12 @@
-# Purpose
+# About this Document
 The wiki outlines a typical high level application architecture and attempts to motivate UI architects to think beyond MVC pattern and solve emerging development complexities in large codebases. The repository provides a reference implementation of a modern architectural pattern, PresentationModel, to address the discussed issues.
+
+# Architectural Goal: time-to-market
+Though a high level architecture (see next section) provides a solution to meet functional requirements, it does not provide enough detail on the following objectives that impact time-to-market:
+1.	Modifiability – Programmers of the user interfaces should be able to modify existing functionality quickly and confidently (i.e. without side effects)
+1.	Testability – Complex responsibilities of the user interface can be made to demonstrate their faults through testing. “At least 40% of the cost of developing well-engineered systems is taken up by testing”[1]
+1.	Performance – User Interface should respond to user request in acceptable time limits. This includes generating and rendering views, a step in workflow and completing a transaction.
+There are various other quality attributes such as Security, Availability and Scalability. However they generally do not have a significant impact on time-to-market.
 
 # **High Level Architecture -** ***MVC***
 A typical user interface architecture complies with a Model-View-Controller triad architecture. The Controller is responsible for decoupling View from the Model and vice versa. View is responsible for displaying and enabling interactive user interface(s) for a specific workflow (i.e. one View per workflow). Model is responsible for providing View (workflow) agnostic data and operations on the domain entities. For enterprise applications, CRUD workflows are considered as primary use cases.
