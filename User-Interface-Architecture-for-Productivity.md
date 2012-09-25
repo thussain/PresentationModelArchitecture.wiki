@@ -111,8 +111,7 @@ The “View” component of our High Level Architecture must meet the following 
 
 Our View Architecture is a collage of Presentation Model and Controller in MVC. *(after all this debate, surprisingly it is still useful!)*. We reveal the architecture in couple of steps.
 
-## Step 1
-### Passive View (Model-View-Presenter)
+## Step 1 - Passive View (Model-View-Presenter)
 **Presenter** contains the presentation “logic” and knowledge on when to “synchronize” data between View and the persistence layer (Model).  It orchestrates the View by directly calling useful methods on the View.  It observes the View for interested user interactions such as button click.  When needed, Presenter instructs Model to synchronize data (CRUD).
 
 ![Step 1](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/MVP_Step1.png)
@@ -139,5 +138,23 @@ With this description of the three components, we have isolated:
 * Logic (View modifications): lives in Presenter alone
 * Logic (Sync): decision to synchronize persistence data between Model and View is performed by presentation logic. Since this is logic, it lives in Presenter alone.
 * Layout and Widgets: resides only in View
+
 What about View “State”?
 
+## Step 2 – View State
+A View’s “State” is only consumed by its Logic. To illustrate its use, we’ll use a simple example: Consider a form that has a checkbox widget along with other widgets. What makes our checkbox special from other widgets is that based on its value (checked/unchecked or true/false), certain other widgets must be disabled/enabled and other widgets must be injected into the View. Hence our Presenter would love to get quick access to the value of this checkbox. However, this was a simple example. It is not too surprising that a View’s State is often determined by a set of values i.e. multiple widgets. This could easily lead to code complexity based on the permutations. Meet “Presentation Model”! _(For clarity, other components are not shown from Step 1)_
+
+![Step 2](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/PM_Step2.png)
+
+Presentation Model stores interested up-to-date values from View. This means it does not store values from all the fields; only the fields which determine the View’s State. The PM is created by the Presenter and passed to the View on initialization. From here, View updates the field values of PM whenever the values of registered widgets change. PM encapsulates the code which determines the current State. Presenter observes the PM for State changes only; it is not interested in individual field values. Presentation Model is unaware of the View and Presenter.
+Notice that the “Model” from Step 1 is now “Data Model”. This is only a name change and does not impact the aforementioned responsibilities of Model. The Presentation Model does not synchronize with Data Model. There is a concern that some fields in both Models will be same i.e. from our example of checkbox in the form, the checkbox contains the value that is actually stored in persistence layer. However the code to set/get values from Model is too simple to introduce pollution of Presentation State in Data Model.
+With Presentation Model, we have now covered the big three plus separation of non-complex code.
+However before we announce completion of our View component architecture, there is one responsibility missing: workflow navigation.
+
+## Step 3 – Workflow navigation
+A workflow consists of one or more views stitched together in a meaningful sequence to aid users’ achieve their goal. The so far described View architecture is per View i.e. if a workflow consists of two distinct Views, e.g. one for listing a model and another to edit model, we will have two distinct set of above components:
+1) Displaying list of entities: EntityListModel, EntityListView, EntityListPresenter and EntityListPM
+2) Editing Entity: EntityModel, EntityView, EntityPresenter and EntityPM
+
+In 1) when the user interacts with the widget (e.g. hyperlink) to edit the entity, the EntityListPresenter is unaware of this interaction. EntityListPresenter is unaware of the components in 2). 
+Recall the difference between a Controller and Presenter: Controller has knowledge of a workflow i.e. user interactions which require different views in the workflow while the Presenter knows the user interaction that modify its own view.
