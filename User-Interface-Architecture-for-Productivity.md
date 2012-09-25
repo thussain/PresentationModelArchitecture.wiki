@@ -179,3 +179,34 @@ So the obvious question is: Both experiences have two steps in this workflow. In
 Given this definition, the navigation between a) and b) of first experience is controlled by Controller whereas a) and b) of second experience is not considered workflow navigation rather a single view composed of a table widget and composite form. A single Presenter orchestrates 2b, 2c, and 2d.
 
 What about _**reusability**_? In CRUD workflows, typically modifications and deletion functionality is provided from one single location so it is hard to imagine reusing the edit form in more than one place. However, it is not so uncommon to lookup/search entities from multiple views. For example, consider two entities in an Employee Management system. System defines Academic Degree as a general entity and allows zero or more to be associated to an Employee. The system administrator is provided a user interface that allows for CRUD operations for Academic Degree. While the edit form for employee allows associating multiple Academic Degrees. It would be useful if the lookup/search component from the CRUD of Academic Degree can be reused in Employee edit form. So how do we meet this much needed requirement? Simple answer: Widgets!
+
+## Step 4 – Widget (View is a "Widget")
+For simplicity, it is useful to divide Widgets into two categories: Foundational Widgets and Synthetic Widgets. 
+A _**Foundational widget**_ is provided by the environment itself such as for web they are textbox, checkbox, radio button, button, label, select list and other html tags like table can also be considered as foundational widgets. These widgets have predefined styling attributes and supported events. 
+A **_Synthetic widget_** is composed of one or more foundational widgets and possibly other synthetic widgets. Though the user of a synthetic widget can directly access the containing widgets (at least in html), it can lead to issues when widget receives upgrades. A well defined synthetic widget encapsulates the containing widgets and provides useful API as well as event targets for its user.
+A View in our architecture is also a Synthetic Widget. How it handles the presentation logic, state and other complexities are of no interest to its consumer i.e. other Views. However, to utilize the View we must encapsulate View, Presenter and accompanying components in a Widget component. 
+
+![Step 4](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/Widget_Step4.png)
+
+Following are the responsibilities of the Widget component:
+* Encapsulate View, Presenter, Presentation Model and Model
+* Create View and Presenter objects internally and pass the View to Presenter (just as Controller does it)
+* Hide under-the-hood events and stop them from bubbling up to consuming View/Widget
+* Provide Event subscription to itself
+
+# Putting it all together
+
+![Complete Diagram](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/completediagram.png)
+
+# Remaining Pieces - Server-affinity (Controller and Model)
+Next comes “Controller” of high-level architecture. The responsibility of this component is to provide switching between workflows. The controller described in View’s architecture is a page level controller that has knowledge of various steps (pages) within a workflow. The high level Controller knows about these View Controllers i.e. which Page Level Controller is needed for a specific workflow. Just as with View’s Controller, the Application Controller is also configured rather than coded.
+Model component will have significantly fewer lines of code compared to View. Depending on the Business Layer and complexity of Domain Model, the Model will act as adaptor to convert Domain Entities into View Model and vice versa. This is needed to reduce chattiness between View Model and Server and also to reduce the payload. “View Model” will talk to “Server Controller” to synchronize with Persistence layer. Hence the connection from “View Model” to “Business Layer” can be modified to point to Application Controller.
+
+# Reference Application - [PresentationModel in pure JavaScript](https://github.com/thussain/PresentationModel-using-YUI3)
+
+Download and deploy the reference app. The stack uses [YUI3's App Framework](http://yuilibrary.com/yui/docs/app/) and [Node.js](http://nodejs.org/) to provide sample implementation of proposed architecture. NOTE: all data is static (no db!) and this is purely for demonstration purposes. Following are the client-side components and their interactions:
+
+![Reference App Diagram](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/YUI3PM.png)
+
+
+
