@@ -115,9 +115,11 @@ Our View Architecture is a collage of Presentation Model and Controller in MVC. 
 ### Passive View (Model-View-Presenter)
 **Presenter** contains the presentation “logic” and knowledge on when to “synchronize” data between View and the persistence layer (Model).  It orchestrates the View by directly calling useful methods on the View.  It observes the View for interested user interactions such as button click.  When needed, Presenter instructs Model to synchronize data (CRUD).
 
-**View** has two properties: 
-1. It is humble: contains semantic-less code to generate layout and inject appropriate widgets
-1. It is passive: View does not initiate any sort of action unless told by the presenter to do so. This includes rendering, modification to View’s widgets and so on.
+![Step 1](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/MVP_Step1.png)
+
+**View** has following properties: 
+* It is humble: contains semantic-less code to generate layout and inject appropriate widgets
+* It is passive: View does not initiate any sort of action unless told by the presenter to do so. This includes rendering, modification to View’s widgets and so on.
 View knows the data elements of the Model. It uses this knowledge for data binding with its widgets. Hence data formatting is also performed by the View. Additionally, there can be more than one Model utilized by the View.
 
 **Model**
@@ -138,8 +140,4 @@ With this description of the three components, we have isolated:
 * Logic (Sync): decision to synchronize persistence data between Model and View is performed by presentation logic. Since this is logic, it lives in Presenter alone.
 * Layout and Widgets: resides only in View
 What about View “State”?
-
-HHHH
-1. A
-1. B
 
