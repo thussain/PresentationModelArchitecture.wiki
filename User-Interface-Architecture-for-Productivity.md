@@ -51,11 +51,13 @@ There are three big issues for building and maintaining “interactive” user i
 * **Synchronization** – User interface co-ordinates synchronization of data between UI elements (such as text boxes and tables) and business objects (Model). 
 
 *For the remainder of this wiki, these complexities are referred as “big three”.*
+
 What about the actual display? Isn’t that complex? Display here refers to the layout (Vertical, Side-by-side etc) and widgets (textbox, checkbox, labels, tables etc). Display is not that complicated! Writing an html input tag for a textbox is a simple piece of code. Even enabling/disabling the textbox is one simple API or CSS class modification. Widgets in use have their APIs tested by the widget provider. What needs testing is the logic that will decide when the textbox should be enabled or disabled.
 So in order to boost and maintain development productivity we must simplify:
 * coding and maintaining presentation state, logic and synchronization
 * separate humble pieces of code (Display) from complex ones (the big three)
 * further separate the big three from each other so that they can unit tested
+
 The above three are the *guiding principles* for the “View” architecture defined below.
 
 
