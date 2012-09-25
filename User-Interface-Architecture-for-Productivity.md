@@ -166,14 +166,14 @@ The Controller knows the inputs and outputs of a step (view) in a workflow and h
 ![Workflows Step 3](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/Workflows_Step3.png)
 
 At this point, the definition of View (step) in the workflow becomes stricter: A View is composed of multiple first class widgets (foundation or synthetic) and covers the content area controlled by the Controller. To illustrate the need for this definition, we go back to our example and provide two different flavors of User Experience.
-* **1 - ** First Experience 
+* **1 -** First Experience 
     * _**a -**_ List of Entities are displayed in table in the View
     * _**b -**_ When the user clicks the hyperlink to edit an entity, list view should no longer be visible and the edit form is embedded in place of list view
-* **2 - ** Second Experience
-    * **a - ** List of Entities are displayed in table in the View (same as first experience)
-    * **b - ** When the user clicks the hyperlink to edit an entity, the edit form is displayed below the list view. List view is still visible and user can click on a different entity to edit
-    * **c - ** Upon Save action, the data must be synchronized with the persistence layer, the edit form should no longer be visible and the modified entity row in the table should reflect the updated values
-    * **d - ** Upon Cancel action, the edit form should not be visible and the view should return to its previous state
+* **2 -** Second Experience
+    * _**a -**_ List of Entities are displayed in table in the View (same as first experience)
+    * _**b -**_ When the user clicks the hyperlink to edit an entity, the edit form is displayed below the list view. List view is still visible and user can click on a different entity to edit
+    * _**c -**_ Upon Save action, the data must be synchronized with the persistence layer, the edit form should no longer be visible and the modified entity row in the table should reflect the updated values
+    * _**d -**_ Upon Cancel action, the edit form should not be visible and the view should return to its previous state
 
 So the obvious question is: Both experiences have two steps in this workflow. Instead of defining Views as steps in a workflow, it is less complicated to define them as displays controlled by Controller. 
 Given this definition, the navigation between a) and b) of first experience is controlled by Controller whereas a) and b) of second experience is not considered workflow navigation rather a single view composed of a table widget and composite form. A single Presenter orchestrates 2b, 2c, and 2d.
