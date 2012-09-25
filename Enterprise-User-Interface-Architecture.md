@@ -3,8 +3,8 @@ The user interface architecture complies with a Model-View-Controller triad arch
 
 ## Roles & Responsibilities
 * Controller
-** Serves requested resources by View
-** Retrieves Model requested by the View
+    * Serves requested resources by View
+    * Retrieves Model requested by the View
 ** Serves new View for the requested workflow
 ** Gate keeping: 
 * Access validation for requested service (Model, Resources etc)
