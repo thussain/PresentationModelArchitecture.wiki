@@ -1,5 +1,5 @@
-# About this Document
-The wiki outlines a typical high level application architecture and attempts to motivate UI architects to think beyond MVC pattern and solve emerging development complexities in large codebases. The repository provides a reference implementation of a modern architectural pattern, PresentationModel, to address the discussed issues.
+
+The wiki outlines a typical high level application architecture and attempts to motivate UI architects to think beyond MVC pattern and solve emerging development complexities in large codebases. The repository provides a reference implementation of a modern architectural pattern, PresentationModel, in pure JavaScript to address the discussed issues.
 
 # References
 * [UI Architectures](http://martinfowler.com/eaaDev/uiArchs.html)
