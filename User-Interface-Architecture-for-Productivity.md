@@ -69,22 +69,22 @@ The above three are the *guiding principles* for the “View” architecture def
         * View pushes the values/data to the Controller; Controller does not access the View to receive data. This includes View’s State.
         * Controller manages the application workflow: even if the same View is next View in workflow, Controller shows the same View to the user.
 * **Model-View-Presenter (MVP)**
-*    State is managed by the View
-*    Logic and Synchronization in Presenter
-*        View does not know its Presenter
-*        View is dumb of any user interaction; it is responsible for defining the layout, widgets and knows how to interact with widgets
-*        All user interaction events are defined in the View and propagated to Presenter using events
-*        Presenter reads State from View and executes logic which may result in data synchronization or invoking methods on the View or both
-*        One Presenter per View
-*        Presenter has no knowledge of concrete widgets in use by the View (such as Select List vs. Radio buttons)
+    * State is managed by the View
+    * Logic and Synchronization in Presenter
+        * View does not know its Presenter
+        * View is dumb of any user interaction; it is responsible for defining the layout, widgets and knows how to interact with widgets
+        * All user interaction events are defined in the View and propagated to Presenter using events
+        * Presenter reads State from View and executes logic which may result in data synchronization or invoking methods on the View or both
+        * One Presenter per View
+        * Presenter has no knowledge of concrete widgets in use by the View (such as Select List vs. Radio buttons)
 * **Presentation Model**
-*    State and Logic in Presenter
-*    Synchronization in View
-*        Presenter referred as “Presentation Model”
-*        View knows the Presenter; Presenter is unaware of the View
-*        View observes the Model and performs synchronization accordingly (Persistence Layer and Widgets)
-*        View receives all user interactions but propagates them to Presentation Model
-*        Presentation Model does not have workflow logic; it returns control back to the View
+    * State and Logic in Presenter
+    * Synchronization in View
+        * Presenter referred as “Presentation Model”
+        * View knows the Presenter; Presenter is unaware of the View
+        * View observes the Model and performs synchronization accordingly (Persistence Layer and Widgets)
+        * View receives all user interactions but propagates them to Presentation Model
+        * Presentation Model does not have workflow logic; it returns control back to the View
 
 There are different flavors of MVC, MVP and PM such as Passive View (MVP), Supervising Controller (MVP), PresentationModel (PM), ViewModel (MVVM) or *“cook your own”*. However two things are worth noticing:
 * Their goal is reduce complexity by separating the big three
@@ -110,4 +110,3 @@ The “View” component of our High Level Architecture must meet the following 
 * Promotes upgrades to User Experiences without affecting the Architecture
 
 Our View Architecture is a collage of Presentation Model and Controller in MVC. **(after all this debate, surprisingly it is still useful!)** We reveal the architecture in couple of steps.
-
