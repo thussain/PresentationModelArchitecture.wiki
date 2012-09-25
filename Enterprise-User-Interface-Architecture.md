@@ -1,4 +1,21 @@
-# High Level Architecture
+# ****High Level Architecture
 The user interface architecture complies with a Model-View-Controller triad architecture. The Controller is responsible for decoupling View from the Model and vice versa. View is responsible for displaying and enabling interactive user interface(s) for a specific workflow (i.e. one View per workflow). Model is responsible for providing View (workflow) agnostic data and operations on the domain entities. For enterprise applications, CRUD workflows are considered as primary use cases. 
 
-![Presentation Model](http://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/MVP.png)
+## Roles & Responsibilities
+
+Component	Responsibilities
+Controller	•	Serves requested resources by View
+•	Retrieves Model requested by the View
+•	Serves new View for the requested workflow
+•	Gate keeping: 
+o	Access validation for requested service (Model, Resources etc)
+o	Sanitizes input parameters
+o	(De)serialization of input/output
+Model	•	Encapsulates Domain Model
+•	Authenticates operations (CRUD) on Domain Model
+View	•	Creating and rendering Widgets to display Model(s) in appropriate format
+•	Internationalization: display various values such as text, dates and currencies according to user locale
+•	Workflow navigation
+o	Maintains View State
+o	Presentation logic to for interactive experience
+•	Notifying Controller when user switches to a different Workflow
