@@ -109,4 +109,4 @@ The “View” component of our High Level Architecture must meet the following 
 *        Widget upgrades should not require modifications to the big threes
 * Promotes upgrades to User Experiences without affecting the Architecture
 
-Our View Architecture is a collage of Presentation Model and Controller in MVC. **(after all this debate, surprisingly it is still useful!)** We reveal the architecture in couple of steps.
+Our View Architecture is a collage of Presentation Model and Controller in MVC. *(after all this debate, surprisingly it is still useful!)*. We reveal the architecture in couple of steps.
