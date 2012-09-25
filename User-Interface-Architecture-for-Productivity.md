@@ -3,9 +3,9 @@ The wiki outlines a typical high level application architecture and attempts to 
 
 # Architectural Goal: time-to-market
 Though a high level architecture (see next section) provides a solution to meet functional requirements, it does not provide enough detail on the following objectives that impact time-to-market:
-* **Modifiability** – Programmers of the user interfaces should be able to modify existing functionality quickly and confidently (i.e. without side effects)
-1.    **Testability** – Complex responsibilities of the user interface can be made to demonstrate their faults through testing. “At least 40% of the cost of developing well-engineered systems is taken up by testing”[1]
-1.    **Performance** – Application performance does not impact developer productivity (at least not directly) however getting to market fast with poor performing application will be a total failure. Hence the User Interface should respond to user request in acceptable time limits. This includes generating and rendering views, a step in workflow and completing a transaction.
+* **Modifiability** – Developers should be able to modify existing functionality quickly and confidently (i.e. without side effects)
+* **Testability** – Complex responsibilities of the user interface can be made to demonstrate their faults through testing. “At least 40% of the cost of developing well-engineered systems is taken up by testing”[1]
+* **Performance** – Application performance does not impact developer productivity (at least not directly) however getting to market fast with poor performing application will be a total failure. Hence the User Interface should respond to user request in acceptable time limits. This includes generating and rendering views, a step in workflow and completing a transaction.
 There are various other quality attributes such as Security, Availability and Scalability. However they generally do not have a significant impact on time-to-market.
 
 # **High Level Architecture -** ***MVC***
