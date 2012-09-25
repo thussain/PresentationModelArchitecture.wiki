@@ -158,6 +158,7 @@ A workflow consists of one or more views stitched together in a meaningful seque
 
 In 1) when the user interacts with the widget (e.g. hyperlink) to edit the entity, the EntityListPresenter is unaware of this interaction. EntityListPresenter is unaware of the components in 2). 
 Recall the difference between a Controller and Presenter: Controller has knowledge of a workflow i.e. user interactions which require different views in the workflow while the Presenter knows the user interaction that modify its own view.
+
 ![Step 3](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/Controller_Step3.png)
 
 The Controller knows the inputs and outputs of a step (view) in a workflow and has information on the next step (view) in that workflow. For each step, it knows which View and Presenter serves the step i.e. it creates the View and Presenter objects and passes the View object to the Presenter. However its is tempting, there is no need for the Controller to know the Model used by the step. Following figure shows the interactions for the example described above in this section.
@@ -166,8 +167,8 @@ The Controller knows the inputs and outputs of a step (view) in a workflow and h
 
 At this point, the definition of View (step) in the workflow becomes stricter: A View is composed of multiple first class widgets (foundation or synthetic) and covers the content area controlled by the Controller. To illustrate the need for this definition, we go back to our example and provide two different flavors of User Experience.
 * **1 - ** First Experience 
-    * **a - ** List of Entities are displayed in table in the View
-    * **b - ** When the user clicks the hyperlink to edit an entity, list view should no longer be visible and the edit form is embedded in place of list view
+    * _**a -**_ List of Entities are displayed in table in the View
+    * _**b -**_ When the user clicks the hyperlink to edit an entity, list view should no longer be visible and the edit form is embedded in place of list view
 * **2 - ** Second Experience
     * **a - ** List of Entities are displayed in table in the View (same as first experience)
     * **b - ** When the user clicks the hyperlink to edit an entity, the edit form is displayed below the list view. List view is still visible and user can click on a different entity to edit
