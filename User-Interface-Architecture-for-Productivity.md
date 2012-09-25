@@ -153,8 +153,8 @@ However before we announce completion of our View component architecture, there 
 
 ## Step 3 – Workflow navigation
 A workflow consists of one or more views stitched together in a meaningful sequence to aid users’ achieve their goal. The so far described View architecture is per View i.e. if a workflow consists of two distinct Views, e.g. one for listing a model and another to edit model, we will have two distinct set of above components:
-1) Displaying list of entities: EntityListModel, EntityListView, EntityListPresenter and EntityListPM
-2) Editing Entity: EntityModel, EntityView, EntityPresenter and EntityPM
+* **1)** Displaying list of entities: EntityListModel, EntityListView, EntityListPresenter and EntityListPM
+* **2)** Editing Entity: EntityModel, EntityView, EntityPresenter and EntityPM
 
 In 1) when the user interacts with the widget (e.g. hyperlink) to edit the entity, the EntityListPresenter is unaware of this interaction. EntityListPresenter is unaware of the components in 2). 
 Recall the difference between a Controller and Presenter: Controller has knowledge of a workflow i.e. user interactions which require different views in the workflow while the Presenter knows the user interaction that modify its own view.
