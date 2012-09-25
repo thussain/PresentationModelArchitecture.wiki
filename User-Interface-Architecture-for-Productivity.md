@@ -62,12 +62,12 @@ The above three are the *guiding principles* for the “View” architecture def
 
 # Architectural Patterns for Interactive User Interface
 * **Model-View-Controller (MVC)**
-*    Logic is stored in the Controller
-*    State is managed by the View
-*    Synchronization is managed by the Controller
-*        For every user interaction, the Controller receives the call. Developer does not have to write code to make this happen; it is configured rather than coded.
-*        View pushes the values/data to the Controller; Controller does not access the View to receive data. This includes View’s State.
-*        Controller manages the application workflow: even if the same View is next View in workflow, Controller shows the same View to the user.
+    * Logic is stored in the Controller
+    * State is managed by the View
+    * Synchronization is managed by the Controller
+        * For every user interaction, the Controller receives the call. Developer does not have to write code to make this happen; it is configured rather than coded.
+        * View pushes the values/data to the Controller; Controller does not access the View to receive data. This includes View’s State.
+        * Controller manages the application workflow: even if the same View is next View in workflow, Controller shows the same View to the user.
 * **Model-View-Presenter (MVP)**
 *    State is managed by the View
 *    Logic and Synchronization in Presenter
@@ -110,5 +110,4 @@ The “View” component of our High Level Architecture must meet the following 
 * Promotes upgrades to User Experiences without affecting the Architecture
 
 Our View Architecture is a collage of Presentation Model and Controller in MVC. **(after all this debate, surprisingly it is still useful!)** We reveal the architecture in couple of steps.
-
 
