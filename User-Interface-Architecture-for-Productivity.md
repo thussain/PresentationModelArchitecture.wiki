@@ -138,3 +138,8 @@ With this description of the three components, we have isolated:
 * Logic (Sync): decision to synchronize persistence data between Model and View is performed by presentation logic. Since this is logic, it lives in Presenter alone.
 * Layout and Widgets: resides only in View
 What about View “State”?
+
+HHHH
+1. A
+2. B
+
