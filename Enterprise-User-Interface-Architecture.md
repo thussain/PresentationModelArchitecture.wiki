@@ -6,6 +6,7 @@ The user interface architecture complies with a Model-View-Controller triad arch
 
 ![High Level Architecture](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/HighLevelArchitecture.png)
 
+
 [MVC from Wikipedia](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
 
 ***
