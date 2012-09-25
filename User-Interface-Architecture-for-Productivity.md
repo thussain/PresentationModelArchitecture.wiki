@@ -158,3 +158,23 @@ A workflow consists of one or more views stitched together in a meaningful seque
 
 In 1) when the user interacts with the widget (e.g. hyperlink) to edit the entity, the EntityListPresenter is unaware of this interaction. EntityListPresenter is unaware of the components in 2). 
 Recall the difference between a Controller and Presenter: Controller has knowledge of a workflow i.e. user interactions which require different views in the workflow while the Presenter knows the user interaction that modify its own view.
+![Step 3](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/Controller_Step3.png)
+
+The Controller knows the inputs and outputs of a step (view) in a workflow and has information on the next step (view) in that workflow. For each step, it knows which View and Presenter serves the step i.e. it creates the View and Presenter objects and passes the View object to the Presenter. However its is tempting, there is no need for the Controller to know the Model used by the step. Following figure shows the interactions for the example described above in this section.
+
+![Workflows Step 3](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/Workflows_Step3.png)
+
+At this point, the definition of View (step) in the workflow becomes stricter: A View is composed of multiple first class widgets (foundation or synthetic) and covers the content area controlled by the Controller. To illustrate the need for this definition, we go back to our example and provide two different flavors of User Experience.
+* **1 - ** First Experience 
+    * **a - ** List of Entities are displayed in table in the View
+    * **b - ** When the user clicks the hyperlink to edit an entity, list view should no longer be visible and the edit form is embedded in place of list view
+* **2 - ** Second Experience
+    * **a - ** List of Entities are displayed in table in the View (same as first experience)
+    * **b - ** When the user clicks the hyperlink to edit an entity, the edit form is displayed below the list view. List view is still visible and user can click on a different entity to edit
+    * **c - ** Upon Save action, the data must be synchronized with the persistence layer, the edit form should no longer be visible and the modified entity row in the table should reflect the updated values
+    * **d - ** Upon Cancel action, the edit form should not be visible and the view should return to its previous state
+
+So the obvious question is: Both experiences have two steps in this workflow. Instead of defining Views as steps in a workflow, it is less complicated to define them as displays controlled by Controller. 
+Given this definition, the navigation between a) and b) of first experience is controlled by Controller whereas a) and b) of second experience is not considered workflow navigation rather a single view composed of a table widget and composite form. A single Presenter orchestrates 2b, 2c, and 2d.
+
+What about _**reusability**_? In CRUD workflows, typically modifications and deletion functionality is provided from one single location so it is hard to imagine reusing the edit form in more than one place. However, it is not so uncommon to lookup/search entities from multiple views. For example, consider two entities in an Employee Management system. System defines Academic Degree as a general entity and allows zero or more to be associated to an Employee. The system administrator is provided a user interface that allows for CRUD operations for Academic Degree. While the edit form for employee allows associating multiple Academic Degrees. It would be useful if the lookup/search component from the CRUD of Academic Degree can be reused in Employee edit form. So how do we meet this much needed requirement? Simple answer: Widgets!
