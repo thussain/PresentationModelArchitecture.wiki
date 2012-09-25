@@ -46,3 +46,6 @@ Above explains *how I have used MVC*. Have you used it *exactly* the same way? S
 There are three big issues for building and maintaining “interactive” user interface development:
 
 ![UI Complexities](https://github.com/thussain/PresentationModel-using-YUI3/raw/master/docs/images/UIComplexities.png)
+•	State – the current data snapshot of your user interface. Based on the state, a specific user action (such as clicking a button) will have different results. The more states a view has the more complex user interface code is. 
+•	Logic – Any piece of code that modifies the view (such as enabling a checkbox) is presentation logic. Furthermore, it actively uses view State to make its decisions. 
+•	Synchronization – User interface co-ordinates synchronization of data between UI elements (such as text boxes and tables) and business objects (Model). 
